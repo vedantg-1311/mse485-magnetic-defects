@@ -25,3 +25,11 @@ def make_honeycomb_neighbors(Nx, Ny):
             neighbors[i_sublattice2] = [site_index(ix, iy, 0), site_index(ix + 1, iy, 0), site_index(ix, iy + 1, 0)]
 
     return neighbors
+
+def initialize_spins(neighbors, rng_seed = 101):
+    n_sites = neighbors.shape[0]
+
+    rng = np.random.default_rng(seed = rng_seed)
+    spins = rng.choice([-1,1], n_sites)
+
+    return spins 
