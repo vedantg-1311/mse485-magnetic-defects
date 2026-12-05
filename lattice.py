@@ -9,7 +9,7 @@ def make_honeycomb_neighbors(Nx, Ny):
     neighbors = np.empty((n_sites,3), dtype=int)
 
     def site_index(ix, iy, sublattice):
-        return ((ix % Nx) * Ny + (iy % Ny) * Nx) * 2 + sublattice
+        return ((ix % Nx) * Ny + (iy % Ny)) * 2 + sublattice
 
     for ix in range(Nx):
         for iy in range(Ny):
