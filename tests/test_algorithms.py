@@ -1,6 +1,7 @@
 import numpy as np
 
 from metropolis import energy_change, metropolis_sweep, metropolis_update
+from simulation import run_metropolis_simulation
 
 
 def two_site_system(spins, coupling=1.0):
@@ -59,3 +60,26 @@ def test_modified_coupling_and_sweep():
 
     assert np.isclose(energy_change(spins, occupied, neighbors, couplings, 0), 6.48)
     assert metropolis_sweep(spins, occupied, neighbors, couplings, 1e-6, rng) == 0
+
+
+def test_metropolis_simulation():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    original_occupied = occupied.copy()
+    rng = np.random.default_rng(1)
+
+    results = run_metropolis_simulation(
+        spins,
+        occupied,
+        neighbors,
+        couplings,
+        temperature=1.0,
+        equilibration_sweeps=2,
+        measurement_sweeps=10,
+        sample_interval=2,
+        rng=rng,
+    )
+
+    assert len(results["energies"]) == 5
+    assert len(results["magnetizations"]) == 5
+    assert results["runtime"] >= 0
+    assert np.array_equal(occupied, original_occupied)
