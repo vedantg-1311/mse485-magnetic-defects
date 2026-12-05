@@ -1,0 +1,61 @@
+import numpy as np
+
+from metropolis import energy_change, metropolis_sweep, metropolis_update
+
+
+def two_site_system(spins, coupling=1.0):
+    spins = np.array(spins)
+    occupied = np.array([True, True])
+    neighbors = np.array([[1], [0]])
+    couplings = np.array([[coupling], [coupling]])
+    return spins, occupied, neighbors, couplings
+
+
+def test_energy_change():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+
+    assert energy_change(spins, occupied, neighbors, couplings, 0) == 2
+
+
+def test_favorable_flip_is_accepted():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    rng = np.random.default_rng(1)
+
+    accepted = metropolis_update(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert accepted
+    assert abs(np.sum(spins)) == 2
+
+
+def test_unfavorable_flip_is_rejected_at_low_temperature():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    original_spins = spins.copy()
+    rng = np.random.default_rng(1)
+
+    accepted = metropolis_update(
+        spins, occupied, neighbors, couplings, temperature=1e-6, rng=rng
+    )
+
+    assert not accepted
+    assert np.array_equal(spins, original_spins)
+
+
+def test_vacant_site_is_not_updated():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    occupied[1] = False
+    vacant_spin = spins[1]
+    rng = np.random.default_rng(1)
+
+    metropolis_update(spins, occupied, neighbors, couplings, 1.0, rng)
+
+    assert spins[1] == vacant_spin
+
+
+def test_modified_coupling_and_sweep():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1], coupling=3.24)
+    rng = np.random.default_rng(1)
+
+    assert np.isclose(energy_change(spins, occupied, neighbors, couplings, 0), 6.48)
+    assert metropolis_sweep(spins, occupied, neighbors, couplings, 1e-6, rng) == 0
