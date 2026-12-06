@@ -22,7 +22,7 @@ def total_energy(spins, occupied, neighbors, couplings):
             continue
 
         for neighbor_index, j in enumerate(neighbors[i]):
-            if occupied[j] and j > i:
+            if j >= 0 and occupied[j] and j > i:
                 energy -= couplings[i, neighbor_index] * spins[i] * spins[j]
 
     return energy

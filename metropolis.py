@@ -8,7 +8,7 @@ def energy_change(spins, occupied, neighbors, couplings, site):
     neighbor_sum = 0.0
 
     for neighbor_index, neighbor in enumerate(neighbors[site]):
-        if occupied[neighbor]:
+        if neighbor >= 0 and occupied[neighbor]:
             neighbor_sum += couplings[site, neighbor_index] * spins[neighbor]
 
     return 2.0 * spins[site] * neighbor_sum
