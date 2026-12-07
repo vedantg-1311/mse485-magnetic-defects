@@ -2,6 +2,7 @@ import numpy as np
 
 from metropolis import energy_change, metropolis_sweep, metropolis_update
 from simulation import run_metropolis_simulation
+from wolff import bond_probability, wolff_sweep, wolff_update
 
 
 def two_site_system(spins, coupling=1.0):
@@ -83,3 +84,59 @@ def test_metropolis_simulation():
     assert len(results["magnetizations"]) == 5
     assert results["runtime"] >= 0
     assert np.array_equal(occupied, original_occupied)
+
+
+def test_wolff_bond_probability():
+    weak_probability = bond_probability(1.0, temperature=1.0)
+    strong_probability = bond_probability(3.0, temperature=1.0)
+
+    assert bond_probability(0.0, temperature=1.0) == 0.0
+    assert strong_probability > weak_probability
+
+
+def test_wolff_aligned_pair_at_low_temperature():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    rng = np.random.default_rng(1)
+
+    cluster_size = wolff_update(
+        spins, occupied, neighbors, couplings, temperature=1e-6, rng=rng
+    )
+
+    assert cluster_size == 2
+    assert np.array_equal(spins, [-1, -1])
+
+
+def test_wolff_opposite_spins_do_not_join():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    rng = np.random.default_rng(1)
+
+    cluster_size = wolff_update(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert cluster_size == 1
+
+
+def test_wolff_does_not_flip_vacancy():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    occupied[1] = False
+    vacant_spin = spins[1]
+    rng = np.random.default_rng(1)
+
+    wolff_update(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert spins[1] == vacant_spin
+
+
+def test_wolff_sweep():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    rng = np.random.default_rng(1)
+
+    flipped_spins, number_clusters = wolff_sweep(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert flipped_spins >= np.sum(occupied)
+    assert number_clusters >= 1
