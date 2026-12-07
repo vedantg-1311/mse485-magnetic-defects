@@ -30,6 +30,25 @@ def make_honeycomb_neighbors(Nx, Ny):
     return neighbors
 
 
+def make_bond_neighbors(neighbors):
+    """Give both directions of each physical bond the same bond index."""
+    bond_neighbors = np.empty_like(neighbors)
+    bond_indices = {}
+    number_bonds = 0
+
+    for site in range(len(neighbors)):
+        for neighbor_index, neighbor in enumerate(neighbors[site]):
+            bond = (min(site, neighbor), max(site, neighbor))
+
+            if bond not in bond_indices:
+                bond_indices[bond] = number_bonds
+                number_bonds += 1
+
+            bond_neighbors[site, neighbor_index] = bond_indices[bond]
+
+    return bond_neighbors, number_bonds
+
+
 def initialize_spins(neighbors, rng_seed=101):
     n_sites = neighbors.shape[0]
     rng = np.random.default_rng(seed=rng_seed)
