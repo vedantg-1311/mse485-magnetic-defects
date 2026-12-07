@@ -1,7 +1,7 @@
 import numpy as np
 
 from metropolis import energy_change, metropolis_sweep, metropolis_update
-from simulation import run_metropolis_simulation
+from simulation import run_metropolis_simulation, run_wolff_simulation
 from wolff import bond_probability, wolff_sweep, wolff_update
 
 
@@ -140,3 +140,28 @@ def test_wolff_sweep():
 
     assert flipped_spins >= np.sum(occupied)
     assert number_clusters >= 1
+
+
+def test_wolff_simulation():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    original_occupied = occupied.copy()
+    rng = np.random.default_rng(1)
+
+    results = run_wolff_simulation(
+        spins,
+        occupied,
+        neighbors,
+        couplings,
+        temperature=1.0,
+        equilibration_sweeps=2,
+        measurement_sweeps=10,
+        sample_interval=2,
+        rng=rng,
+    )
+
+    assert len(results["energies"]) == 5
+    assert len(results["magnetizations"]) == 5
+    assert results["flipped_spins"] >= 10 * np.sum(occupied)
+    assert results["number_clusters"] >= 10
+    assert results["runtime"] >= 0
+    assert np.array_equal(occupied, original_occupied)
