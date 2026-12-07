@@ -2,6 +2,7 @@ import numpy as np
 
 from metropolis import energy_change, metropolis_sweep, metropolis_update
 from simulation import run_metropolis_simulation, run_wolff_simulation
+from swendsen_wang import swendsen_wang_update
 from wolff import bond_probability, wolff_sweep, wolff_update
 
 
@@ -165,3 +166,43 @@ def test_wolff_simulation():
     assert results["number_clusters"] >= 10
     assert results["runtime"] >= 0
     assert np.array_equal(occupied, original_occupied)
+
+
+def test_swendsen_wang_aligned_pair_at_low_temperature():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    original_occupied = occupied.copy()
+    rng = np.random.default_rng(1)
+
+    flipped_spins, number_clusters = swendsen_wang_update(
+        spins, occupied, neighbors, couplings, temperature=1e-6, rng=rng
+    )
+
+    assert number_clusters == 1
+    assert flipped_spins in (0, 2)
+    assert spins[0] == spins[1]
+    assert np.array_equal(occupied, original_occupied)
+
+
+def test_swendsen_wang_opposite_spins_form_separate_clusters():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    rng = np.random.default_rng(1)
+
+    _, number_clusters = swendsen_wang_update(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert number_clusters == 2
+
+
+def test_swendsen_wang_does_not_flip_vacancy():
+    spins, occupied, neighbors, couplings = two_site_system([1, -1])
+    occupied[1] = False
+    vacant_spin = spins[1]
+    rng = np.random.default_rng(1)
+
+    _, number_clusters = swendsen_wang_update(
+        spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
+    )
+
+    assert number_clusters == 1
+    assert spins[1] == vacant_spin
