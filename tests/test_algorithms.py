@@ -143,8 +143,8 @@ def test_wolff_sweep():
         spins, occupied, neighbors, couplings, temperature=1.0, rng=rng
     )
 
-    assert flipped_spins >= np.sum(occupied)
-    assert number_clusters >= 1
+    assert 1 <= flipped_spins <= np.sum(occupied)
+    assert number_clusters == 1
 
 
 def test_wolff_simulation():
@@ -166,10 +166,38 @@ def test_wolff_simulation():
 
     assert len(results["energies"]) == 5
     assert len(results["magnetizations"]) == 5
-    assert results["flipped_spins"] >= 10 * np.sum(occupied)
-    assert results["number_clusters"] >= 10
+    assert results["flipped_spins"] >= 10
+    assert results["number_clusters"] == 10
     assert results["runtime"] >= 0
     assert np.array_equal(occupied, original_occupied)
+
+
+def test_wolff_matches_two_site_equilibrium():
+    spins, occupied, neighbors, couplings = two_site_system([1, 1])
+    temperature = 2.0
+    rng = np.random.default_rng(2)
+
+    results = run_wolff_simulation(
+        spins,
+        occupied,
+        neighbors,
+        couplings,
+        temperature=temperature,
+        equilibration_sweeps=1000,
+        measurement_sweeps=20000,
+        sample_interval=1,
+        rng=rng,
+    )
+
+    exact_energy = -np.tanh(1.0 / temperature)
+    exact_absolute_magnetization = 1.0 + np.tanh(1.0 / temperature)
+
+    assert np.isclose(np.mean(results["energies"]), exact_energy, atol=0.04)
+    assert np.isclose(
+        np.mean(np.abs(results["magnetizations"])),
+        exact_absolute_magnetization,
+        atol=0.04,
+    )
 
 
 def test_swendsen_wang_aligned_pair_at_low_temperature():

@@ -61,7 +61,7 @@ def run_wolff_simulation(
     sample_interval,
     rng,
 ):
-    """Run a Wolff simulation and return its measurements."""
+    """Run a Wolff simulation using one cluster update per step."""
     energies = []
     magnetizations = []
     flipped_spins = 0

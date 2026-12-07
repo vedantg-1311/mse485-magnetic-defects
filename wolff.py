@@ -43,15 +43,13 @@ def wolff_update(spins, occupied, neighbors, couplings, temperature, rng):
 
 
 def wolff_sweep(spins, occupied, neighbors, couplings, temperature, rng):
-    """Flip clusters until at least one spin per occupied site is updated."""
-    number_occupied = np.sum(occupied)
-    flipped_spins = 0
-    number_clusters = 0
+    """Perform one Wolff cluster update.
 
-    while flipped_spins < number_occupied:
-        flipped_spins += wolff_update(
-            spins, occupied, neighbors, couplings, temperature, rng
-        )
-        number_clusters += 1
-
-    return flipped_spins, number_clusters
+    Using a configuration-dependent number of clusters per step can bias the
+    states recorded by the simulation. One cluster flip is one transition of
+    the Wolff Markov chain.
+    """
+    flipped_spins = wolff_update(
+        spins, occupied, neighbors, couplings, temperature, rng
+    )
+    return flipped_spins, 1
