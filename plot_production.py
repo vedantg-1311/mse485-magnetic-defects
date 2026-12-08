@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-LATTICE_SIZES = [8, 16]
+LATTICE_SIZES = [8, 16, 32]
 FIGURE_DIRECTORY = Path("figures")
 FIGURE_DIRECTORY.mkdir(exist_ok=True)
 
@@ -216,4 +216,4 @@ fig.tight_layout()
 fig.savefig(FIGURE_DIRECTORY / "finite_size_comparison.png", dpi=300)
 plt.close(fig)
 
-print("L=8 and L=16 figures and peak-temperature tables created")
+print("Production figures and peak-temperature tables created")

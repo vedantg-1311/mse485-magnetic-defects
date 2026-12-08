@@ -1,6 +1,7 @@
-"""Run the final L=8 simulations and save each completed result."""
+"""Run production simulations and save each completed result."""
 
 import csv
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,7 @@ from simulation import (
 )
 
 
-LATTICE_SIZE = 8
+LATTICE_SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 8
 TEMPERATURES = np.linspace(1.0, 2.0, 21)
 EQUILIBRATION_STEPS = 2_000
 MEASUREMENT_STEPS = 10_000
@@ -44,7 +45,7 @@ ALGORITHMS = {
     "Swendsen-Wang": run_swendsen_wang_simulation,
 }
 
-OUTPUT_FILE = Path("results/production_L8.csv")
+OUTPUT_FILE = Path(f"results/production_L{LATTICE_SIZE}.csv")
 
 FIELDNAMES = [
     "lattice_size",
