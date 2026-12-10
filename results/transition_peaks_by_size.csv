@@ -1,0 +1,91 @@
+defect_type,defect_concentration,algorithm,lattice_size,peak_temperature,peak_method
+oxygen_attached,0.1,Metropolis,8,1.6653895574394482,quadratic fit
+oxygen_attached,0.1,Metropolis,16,1.59218628977116,quadratic fit
+oxygen_attached,0.1,Metropolis,32,1.5547199058477927,quadratic fit
+oxygen_attached,0.1,Swendsen-Wang,8,1.63199031721353,quadratic fit
+oxygen_attached,0.1,Swendsen-Wang,16,1.5797895624047245,quadratic fit
+oxygen_attached,0.1,Swendsen-Wang,32,1.5528317107832728,quadratic fit
+oxygen_attached,0.1,Wolff,8,1.6204218858581048,quadratic fit
+oxygen_attached,0.1,Wolff,16,1.5849550590671369,quadratic fit
+oxygen_attached,0.1,Wolff,32,1.5505754277160546,quadratic fit
+oxygen_attached,0.2,Metropolis,8,1.616570780440544,quadratic fit
+oxygen_attached,0.2,Metropolis,16,1.5572872016223356,quadratic fit
+oxygen_attached,0.2,Metropolis,32,1.5193585950926913,quadratic fit
+oxygen_attached,0.2,Swendsen-Wang,8,1.6884310194623795,quadratic fit
+oxygen_attached,0.2,Swendsen-Wang,16,1.5705128699860518,quadratic fit
+oxygen_attached,0.2,Swendsen-Wang,32,1.5469591504284304,quadratic fit
+oxygen_attached,0.2,Wolff,8,1.6467359274578346,quadratic fit
+oxygen_attached,0.2,Wolff,16,1.5669780772624524,quadratic fit
+oxygen_attached,0.2,Wolff,32,1.549032705234707,quadratic fit
+oxygen_attached,0.3,Metropolis,8,1.6211414663864,quadratic fit
+oxygen_attached,0.3,Metropolis,16,1.563546291832764,quadratic fit
+oxygen_attached,0.3,Metropolis,32,1.55579158836081,quadratic fit
+oxygen_attached,0.3,Swendsen-Wang,8,1.5933059274111208,quadratic fit
+oxygen_attached,0.3,Swendsen-Wang,16,1.560380845853708,quadratic fit
+oxygen_attached,0.3,Swendsen-Wang,32,1.5395112450801651,quadratic fit
+oxygen_attached,0.3,Wolff,8,1.6379223323767753,quadratic fit
+oxygen_attached,0.3,Wolff,16,1.5540451424720194,quadratic fit
+oxygen_attached,0.3,Wolff,32,1.5371195818639067,quadratic fit
+oxygen_substituted,0.1,Metropolis,8,1.802366130210849,quadratic fit
+oxygen_substituted,0.1,Metropolis,16,1.7241217612599868,quadratic fit
+oxygen_substituted,0.1,Metropolis,32,1.7457765857390566,quadratic fit
+oxygen_substituted,0.1,Swendsen-Wang,8,1.8364856398509029,quadratic fit
+oxygen_substituted,0.1,Swendsen-Wang,16,1.719207595447157,quadratic fit
+oxygen_substituted,0.1,Swendsen-Wang,32,1.702822847461771,quadratic fit
+oxygen_substituted,0.1,Wolff,8,1.851787375229699,quadratic fit
+oxygen_substituted,0.1,Wolff,16,1.7481754483843952,quadratic fit
+oxygen_substituted,0.1,Wolff,32,1.7033329714249128,quadratic fit
+oxygen_substituted,0.2,Metropolis,8,2.0,boundary
+oxygen_substituted,0.2,Metropolis,16,1.9494476312571039,quadratic fit
+oxygen_substituted,0.2,Metropolis,32,1.8990519638292918,quadratic fit
+oxygen_substituted,0.2,Swendsen-Wang,8,2.0,boundary
+oxygen_substituted,0.2,Swendsen-Wang,16,1.9509611014648514,quadratic fit
+oxygen_substituted,0.2,Swendsen-Wang,32,1.8961038246211661,quadratic fit
+oxygen_substituted,0.2,Wolff,8,2.0,boundary
+oxygen_substituted,0.2,Wolff,16,1.9248253287149564,quadratic fit
+oxygen_substituted,0.2,Wolff,32,1.896078930100933,quadratic fit
+oxygen_substituted,0.3,Metropolis,8,2.0,boundary
+oxygen_substituted,0.3,Metropolis,16,2.0,boundary
+oxygen_substituted,0.3,Metropolis,32,2.0,boundary
+oxygen_substituted,0.3,Swendsen-Wang,8,2.0,boundary
+oxygen_substituted,0.3,Swendsen-Wang,16,2.0,boundary
+oxygen_substituted,0.3,Swendsen-Wang,32,2.0,boundary
+oxygen_substituted,0.3,Wolff,8,2.0,boundary
+oxygen_substituted,0.3,Wolff,16,2.0,boundary
+oxygen_substituted,0.3,Wolff,32,2.0,boundary
+pristine,0.0,Metropolis,8,1.6685804789932346,quadratic fit
+pristine,0.0,Metropolis,16,1.6106752167612446,quadratic fit
+pristine,0.0,Metropolis,32,1.5556694653626646,quadratic fit
+pristine,0.0,Swendsen-Wang,8,1.6824004607858234,quadratic fit
+pristine,0.0,Swendsen-Wang,16,1.570036559883397,quadratic fit
+pristine,0.0,Swendsen-Wang,32,1.5563341432583264,quadratic fit
+pristine,0.0,Wolff,8,1.630808862208116,quadratic fit
+pristine,0.0,Wolff,16,1.5901840339811968,quadratic fit
+pristine,0.0,Wolff,32,1.5545960618827828,quadratic fit
+vacancy,0.1,Metropolis,8,1.4292661156933624,quadratic fit
+vacancy,0.1,Metropolis,16,1.2620082170949742,quadratic fit
+vacancy,0.1,Metropolis,32,1.2580762838634365,quadratic fit
+vacancy,0.1,Swendsen-Wang,8,1.395847954020407,quadratic fit
+vacancy,0.1,Swendsen-Wang,16,1.3289153174984047,quadratic fit
+vacancy,0.1,Swendsen-Wang,32,1.2917531863457683,quadratic fit
+vacancy,0.1,Wolff,8,1.4182966322718935,quadratic fit
+vacancy,0.1,Wolff,16,1.3155280308731219,quadratic fit
+vacancy,0.1,Wolff,32,1.2880465569201232,quadratic fit
+vacancy,0.2,Metropolis,8,1.0827516413444522,quadratic fit
+vacancy,0.2,Metropolis,16,1.0,boundary
+vacancy,0.2,Metropolis,32,1.1370169983045317,quadratic fit
+vacancy,0.2,Swendsen-Wang,8,1.0,boundary
+vacancy,0.2,Swendsen-Wang,16,1.0,boundary
+vacancy,0.2,Swendsen-Wang,32,1.0,boundary
+vacancy,0.2,Wolff,8,1.0,boundary
+vacancy,0.2,Wolff,16,1.0,boundary
+vacancy,0.2,Wolff,32,1.0,boundary
+vacancy,0.3,Metropolis,8,1.0,boundary
+vacancy,0.3,Metropolis,16,1.0,boundary
+vacancy,0.3,Metropolis,32,1.0,boundary
+vacancy,0.3,Swendsen-Wang,8,1.0,boundary
+vacancy,0.3,Swendsen-Wang,16,1.0,boundary
+vacancy,0.3,Swendsen-Wang,32,1.0,boundary
+vacancy,0.3,Wolff,8,1.0,boundary
+vacancy,0.3,Wolff,16,1.0,boundary
+vacancy,0.3,Wolff,32,1.0,boundary

@@ -1,0 +1,11 @@
+defect_type,defect_concentration,mean_transition_temperature,algorithm_standard_deviation,number_of_valid_algorithms,status
+oxygen_attached,0.1,1.5258972065710292,0.00603981084299992,3,reported
+oxygen_attached,0.2,1.4956235538369558,0.009592950823933324,3,reported
+oxygen_attached,0.3,1.5150745640989927,0.014158793537604644,3,reported
+oxygen_substituted,0.1,1.667455078175261,0.027879751088515876,3,reported
+oxygen_substituted,0.2,,,0,not reliably estimated
+oxygen_substituted,0.3,,,0,not reliably estimated
+pristine,0.0,1.5203842249410349,0.014635926344050408,3,reported
+vacancy,0.1,1.2231321529565822,0.035539317344680306,3,reported
+vacancy,0.2,,,0,not reliably estimated
+vacancy,0.3,,,0,not reliably estimated
